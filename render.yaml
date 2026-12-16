@@ -23,8 +23,5 @@ services:
     buildCommand: npm install && npm run build
     startCommand: npm start
     envVars:
-      - key: BACKEND_HOSTPORT
-        fromService:
-          type: web
-          name: meha-backend
-          property: hostport
+      - key: BACKEND_URL
+        value: https://meha-backend.onrender.com

@@ -25,7 +25,7 @@ export default function Contact() {
         setStatus({ type: 'ok', text: 'Thank you! Your message has been sent. We will contact you soon.' });
         setForm(empty);
       } else {
-        setStatus({ type: 'err', text: 'Please check your details and try again.' });
+        setStatus({ type: 'err', text: `Could not send your message (error ${res.status}). Please check your details and try again.` });
       }
     } catch {
       setStatus({ type: 'err', text: 'Network error. Please try again later.' });
