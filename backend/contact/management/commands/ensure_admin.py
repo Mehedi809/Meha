@@ -15,8 +15,14 @@ class Command(BaseCommand):
             self.stdout.write('ensure_admin: env vars not set, skipping.')
             return
         User = get_user_model()
-        if User.objects.filter(username=username).exists():
-            self.stdout.write(f'ensure_admin: user "{username}" already exists.')
+        user = User.objects.filter(username=username).first()
+        if user:
+            user.set_password(password)
+            user.is_staff = True
+            user.is_superuser = True
+            user.is_active = True
+            user.save()
+            self.stdout.write(f'ensure_admin: updated password for "{username}".')
             return
         User.objects.create_superuser(username=username, email=email, password=password)
         self.stdout.write(f'ensure_admin: created superuser "{username}".')
